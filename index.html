@@ -854,7 +854,7 @@ footer{background:#120d05;padding:56px 8vw 26px}
     </details>
     <details class="faq-item">
       <summary>What happens after I pay?<span class="faq-plus">+</span></summary>
-      <p>Your answers come to me as soon as you send the form, with your personal booking code, and PayPal emails you a payment confirmation. I begin your session once both are in, and deliver it by email within 1–2 days after I receive your answers.</p>
+      <p>Your answers come to me as soon as you send the form, and PayPal emails you a payment confirmation. I begin your session once both are in, and deliver it by email within 1–2 days after I receive your answers.</p>
     </details>
     <details class="faq-item">
       <summary>What if I don't feel anything during the session?<span class="faq-plus">+</span></summary>
@@ -993,17 +993,6 @@ footer{background:#120d05;padding:56px 8vw 26px}
   <p class="footer-bottom">© 2026 ARIA Energy Practice · Distance Reiki &amp; Quantum Healing For Women</p>
 </footer>
 
-<div class="code-ovl" id="code-ovl" hidden>
-  <div class="code-box" role="dialog" aria-modal="true" aria-labelledby="code-title">
-    <p class="s-label" style="justify-content:center">Almost done</p>
-    <h3 id="code-title">Your booking code</h3>
-    <div class="code-val" id="code-val">ARIA-0000</div>
-    <button type="button" class="code-copy" id="code-copy">Copy code</button>
-    <p>Press continue to send me your answers and go to PayPal. If PayPal offers a note field, paste this code there — it helps me match your payment to your answers. If there's no note field, that's fine: I'll match it by your name and email.</p>
-    <button type="button" class="btn btn-solid" id="code-go">Continue to PayPal</button>
-    <button type="button" class="code-back" id="code-back">Go back and edit</button>
-  </div>
-</div>
 <script>
 {
 const P={reading:"https://www.paypal.com/ncp/payment/8DW6XM6QHZEAU",practice:"https://www.paypal.com/ncp/payment/BRXPJMNVDVSHL"};
@@ -1012,13 +1001,10 @@ const fmt=document.getElementById('fmt-group'),nx=document.getElementById('bk-ne
 function sync(){const r=rd.checked;fmt.hidden=!r;fmt.querySelectorAll('input').forEach(i=>i.required=r);nx.value=r?P.reading:P.practice;sub.textContent=r?'Continue to Payment — $33':'Continue to Payment — $111';subj.value=(r?'New booking: Energy Reading $33':'New booking: Personal Healing Practice $111');}
 [rd,pr].forEach(i=>i.addEventListener('change',sync));sync();
 document.querySelectorAll('.book-link').forEach(a=>a.addEventListener('click',()=>{(a.dataset.service==='reading'?rd:pr).checked=true;sync();}));
-const n=document.getElementById('bk-name'),form=document.getElementById('booking'),ovl=document.getElementById('code-ovl'),cv=document.getElementById('code-val'),cf=document.getElementById('bk-code');
+const n=document.getElementById('bk-name'),form=document.getElementById('booking'),cf=document.getElementById('bk-code');
 let code='';
-form.addEventListener('submit',e=>{e.preventDefault();if(!code){const d=new Date();code='ARIA-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(100+Math.random()*900);}cf.value=code;cv.textContent=code;ovl.hidden=false;document.getElementById('code-go').focus();});
-document.getElementById('code-go').addEventListener('click',()=>{const base=rd.checked?'New booking: Energy Reading $33':'New booking: Personal Healing Practice $111';subj.value=code+' · '+base+' — '+n.value;try{localStorage.setItem('aria_code',code)}catch(e){}HTMLFormElement.prototype.submit.call(form);});
-document.getElementById('code-back').addEventListener('click',()=>{ovl.hidden=true;});
-document.getElementById('code-copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='Copied ✓';}catch(err){e.target.textContent='Select and copy the code above';}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!ovl.hidden)ovl.hidden=true;});
+form.addEventListener('submit',()=>{const d=new Date();code='ARIA-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(100+Math.random()*900);cf.value=code;const base=rd.checked?'New booking: Energy Reading $33':'New booking: Personal Healing Practice $111';subj.value=code+' · '+base+' — '+n.value;});
+
 const wl=document.getElementById('waitlist');document.getElementById('wl-next').value=location.href.split('#')[0]+'#thanks';
 document.getElementById('wl-toggle').addEventListener('click',()=>{wl.hidden=false;document.getElementById('wl-name').focus();});
 if(location.hash==='#thanks'){const d=document.createElement('div');d.className='thanks-bar';d.textContent='Thank you — your place on the Light Circle waitlist is saved. I will email you when it opens.';document.body.prepend(d);}

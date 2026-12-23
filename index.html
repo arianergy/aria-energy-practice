@@ -260,6 +260,109 @@ footer{background:#120d05;padding:56px 8vw 26px}
 .footer-col a:hover{color:var(--g3)}
 .footer-bottom{text-align:center;font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(184,146,74,.35)}
 
+
+/* ── OFFERS (2 cards + circle) ── */
+.s-offers{background:var(--bg2)}
+.offers-head{text-align:center;max-width:640px;margin:0 auto}
+.offers-head .s-label{justify-content:center}
+.offers-head .s-label::before{display:none}
+.offers-head h2{margin-top:12px}
+.offers-sub{font-size:15.5px;font-weight:500;color:var(--mid);margin-top:16px;line-height:1.7}
+.offers-grid{max-width:980px;margin:48px auto 0;display:grid;grid-template-columns:1fr 1.08fr;gap:22px;align-items:stretch}
+.offer{border-radius:26px;padding:44px 38px 36px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.offer-light{background:linear-gradient(145deg,#ffffff 0%,#f9f2e8 60%,#f2e8d4 100%);box-shadow:0 4px 0 rgba(184,146,74,.15),0 8px 24px rgba(90,60,20,.06)}
+.offer-light::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--g3),var(--gold))}
+.offer-dark{background:linear-gradient(160deg,#1a1008 0%,#0e0a04 100%);box-shadow:0 2px 0 var(--g2),0 24px 70px rgba(90,60,20,.22)}
+.offer-dark::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(184,146,74,.16) 0%,transparent 60%);pointer-events:none}
+.offer>*{position:relative;z-index:2}
+.offer-badge{position:absolute;top:22px;right:22px;z-index:3;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#1a1208;background:linear-gradient(135deg,var(--g3),var(--gold));padding:7px 14px;border-radius:100px}
+.offer-kicker{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-weight:600}
+.offer-dark .offer-kicker{color:var(--g2);opacity:.8;margin-top:30px}
+.offer-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.1rem;line-height:1.1;color:var(--dark)}
+.offer-title em{font-style:italic;color:var(--gold)}
+.offer-dark .offer-title{color:var(--cream)}
+.offer-dark .offer-title em{color:var(--g3)}
+.offer-for{font-size:14.5px;font-weight:500;color:var(--mid);margin:12px 0 22px;line-height:1.6}
+.offer-dark .offer-for{color:rgba(253,248,240,.66)}
+.offer-price{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+.offer-price .sym{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold)}
+.offer-price .num{font-family:'Cormorant Garamond',serif;font-size:3.6rem;font-weight:400;line-height:1;color:var(--dark)}
+.offer-dark .offer-price .sym{color:var(--g2)}
+.offer-dark .offer-price .num{color:var(--g3)}
+.offer-price-note{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.offer-dark .offer-price-note{color:rgba(212,170,106,.5)}
+.offer .inc-list{margin-bottom:26px}
+.offer-dark .inc-list li{color:rgba(253,248,240,.78);border-bottom-color:rgba(212,170,106,.14)}
+.offer-cta{margin-top:auto}
+.offer-cta .btn-solid,.offer-cta .btn-write-first{margin-bottom:0}
+.offer-secure{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;color:var(--muted);margin-top:12px;font-weight:500}
+.offer-dark .offer-secure{color:rgba(212,170,106,.6)}
+.offer-secure svg{width:13px;height:13px;fill:currentColor}
+.circle-band{max-width:980px;margin:22px auto 0;border-radius:26px;padding:28px 36px;background:linear-gradient(135deg,#fff 0%,#f8f0e0 40%,#f0e4cc 100%);box-shadow:0 4px 0 rgba(184,146,74,.15),0 8px 24px rgba(90,60,20,.06);display:grid;grid-template-columns:auto 1fr auto;gap:0 26px;align-items:center;position:relative;overflow:hidden}
+.circle-band::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--g3),var(--gold))}
+.circle-icon{width:62px;height:62px}
+.circle-kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:4px}
+.circle-title{font-family:'Inter',sans-serif;font-size:1.18rem;font-weight:800;color:var(--dark);margin-bottom:4px}
+.circle-desc{font-size:14.5px;font-weight:500;color:var(--mid);line-height:1.6}
+.circle-btn{padding:14px 28px;font-size:13px}
+.offers-help{text-align:center;font-size:14px;color:var(--mid);margin-top:26px;font-weight:500}
+.offers-help a{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(184,146,74,.35)}
+.testi-via-yt{font-family:'Inter',sans-serif;font-size:11px;color:var(--muted)}
+.testi-client{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-left:auto}
+.testi-card{display:flex;flex-direction:column}
+
+.book-form{max-width:760px;margin:44px auto 0;background:#fff;border-radius:26px;padding:44px 44px 36px;box-shadow:0 4px 0 rgba(184,146,74,.15),0 18px 50px rgba(90,60,20,.08);position:relative;overflow:hidden;scroll-margin-top:90px}
+.book-form::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--g3),var(--gold))}
+.book-head{margin-bottom:26px}
+.book-head h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:2.1rem;line-height:1.1;margin:6px 0 10px}
+.book-head h3 em{font-style:italic;color:var(--gold)}
+.book-head p{font-size:15px;font-weight:500;color:var(--mid)}
+.f-group{border:0;margin:0 0 22px;padding:0}
+.f-group legend,.f-field>span{display:block;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:10px}
+.f-field>span em{font-weight:500;color:var(--muted);font-style:normal}
+.f-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-choice{position:relative;cursor:pointer}
+.f-choice input{position:absolute;opacity:0}
+.f-choice span{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:2px solid rgba(184,146,74,.25);border-radius:16px;background:var(--cream);transition:all .2s;min-height:100%}
+.f-choice b{font-size:15px;color:var(--dark)}
+.f-choice i{font-style:normal;font-size:13.5px;color:var(--gold);font-weight:700}
+.f-choice input:checked+span{border-color:var(--gold);background:#fff8ea;box-shadow:0 6px 18px rgba(184,146,74,.18)}
+.f-choice input:focus-visible+span,.f-tags input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.f-tags{display:flex;flex-wrap:wrap;gap:10px}
+.f-tags label{cursor:pointer}
+.f-tags input{position:absolute;opacity:0}
+.f-tags span{display:inline-block;padding:10px 16px;border-radius:100px;border:1.5px solid rgba(184,146,74,.3);font-size:14px;font-weight:600;color:var(--mid);background:var(--cream);transition:all .2s}
+.f-tags input:checked+span{background:var(--gold);border-color:var(--gold);color:#fff}
+.f-row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-field{display:block;margin-bottom:20px}
+.f-field input[type=text],.f-field input[type=email],.f-field textarea{width:100%;font:500 16px 'Inter',sans-serif;color:var(--dark);padding:14px 16px;border:1.5px solid rgba(184,146,74,.3);border-radius:14px;background:var(--cream);outline:none;transition:border-color .2s}
+.f-field textarea{resize:vertical;line-height:1.55}
+.f-field input:focus,.f-field textarea:focus{border-color:var(--gold);background:#fff}
+.f-file input{font:500 14px 'Inter',sans-serif;color:var(--mid)}
+.f-file small{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+.f-note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.thanks-bar{background:var(--gold);color:#fff;text-align:center;font:600 14px Inter,sans-serif;padding:12px 20px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wl-form{max-width:980px;margin:14px auto 0;background:#fff;border-radius:22px;padding:26px 30px;box-shadow:0 8px 24px rgba(90,60,20,.06)}
+.wl-form .btn-solid{max-width:320px;margin:0 auto}
+.book-form .btn-solid{border:none;font-size:15px}
+@media (max-width:768px){
+  .book-form{padding:34px 20px 28px;margin-top:32px}
+  .f-choices,.f-row2{grid-template-columns:1fr;gap:10px}
+  .f-row2{gap:0}
+  .wl-form{padding:22px 18px}
+}
+@media (max-width:768px){
+  .offers-grid{grid-template-columns:1fr;gap:18px;margin-top:36px}
+  .offer-dark{order:-1}
+  .offer{padding:38px 24px 28px}
+  .offer-title{font-size:1.8rem}
+  .offer-price .num{font-size:3rem}
+  .circle-band{grid-template-columns:1fr;gap:14px;padding:26px 22px;text-align:left}
+  .circle-icon{width:48px;height:48px}
+  .circle-btn{width:100%;text-align:center}
+}
+
 /* ════════════════════════════
    МОБИЛЬНАЯ ВЕРСИЯ
 ════════════════════════════ */
@@ -390,7 +493,7 @@ footer{background:#120d05;padding:56px 8vw 26px}
 <!-- STICKY HEADER -->
 <header class="site-header">
   <a href="#" class="site-brand">Aria <em>Energy</em></a>
-  <a href="#session" class="site-book-btn">Request a Session</a>
+  <a href="#session" class="site-book-btn">Book a Session</a>
 </header>
 
 <!-- HERO -->
@@ -405,10 +508,10 @@ footer{background:#120d05;padding:56px 8vw 26px}
     <div class="hero-text">
       <div class="eyebrow"><span class="eyebrow-line"></span>Distance Reiki · Quantum Healing</div>
       <h1>Your energy<br>deserves to be<br><em>fully yours.</em></h1>
-      <p class="hero-desc">A Personal Healing Practice — recorded just for you, built entirely around your own root, and yours to keep forever. Delivered within 1–2 days.</p>
+      <p class="hero-desc">Personal distance reiki, recorded just for you and built around what you are carrying right now. Start with an Energy Reading, or go deeper with a Personal Healing Practice. Delivered within 1–2 days.</p>
       <div class="hero-btns">
         <a href="mailto:energy.practice1@gmail.com?subject=Personal Healing Practice Request&body=Hi Aria, I would like to request a Personal Healing Practice.%0A%0AMy name: %0AWhat I would like to release: " class="btn btn-outline">Write to Me First</a>
-        <a href="#session" class="btn btn-muted">See Session Details</a>
+        <a href="#session" class="btn btn-muted">See Sessions &amp; Prices</a>
       </div>
     </div>
   </div>
@@ -423,7 +526,7 @@ footer{background:#120d05;padding:56px 8vw 26px}
 <!-- RECEIVE -->
 <section class="s-receive">
   <div class="receive-head">
-    <p class="s-label">What you receive</p>
+    <p class="s-label">Personal Healing Practice · What you receive</p>
     <h2>A healing made<br><em>only for you</em></h2>
   </div>
 
@@ -499,8 +602,8 @@ footer{background:#120d05;padding:56px 8vw 26px}
           </svg>
         </div>
         <div class="step-body">
-          <div class="step-title">Write to me</div>
-          <p>Send an email with your name and what you would like this session to focus on. A few sentences is enough — I will feel the rest.</p>
+          <div class="step-title">Choose your session</div>
+          <p>An Energy Reading to see what is blocking you, or a Personal Healing Practice to release it. Not sure? Write to me first — I answer every message.</p>
         </div>
       </div>
       <div class="step">
@@ -511,15 +614,15 @@ footer{background:#120d05;padding:56px 8vw 26px}
           </svg>
         </div>
         <div class="step-body">
-          <div class="step-title">We confirm together</div>
-          <p>I read what you shared and reply personally to confirm your focus. Once it feels right for both of us, I'll send you the payment details by email.</p>
+          <div class="step-title">Answer a few questions &amp; pay</div>
+          <p>Tell me what isn't working and where you want to arrive — a few sentences is enough. Then complete your payment securely through PayPal.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num-wrap"><div class="step-num">3</div></div>
         <div class="step-body">
           <div class="step-title">Receive your session</div>
-          <p>Within 1–2 days your personal recording arrives. Find a quiet moment, close your eyes, and receive.</p>
+          <p>Within 1–2 days after I receive your answers, your session arrives by email. Find a quiet moment, close your eyes, and receive.</p>
         </div>
       </div>
     </div>
@@ -591,52 +694,136 @@ footer{background:#120d05;padding:56px 8vw 26px}
 <div class="divider"><div class="d-line"></div><div class="d-gem"></div><div class="d-line"></div></div>
 
 <!-- SESSION -->
-<section class="s-session" id="session">
-  <p class="s-label">Personal session</p>
-  <h2>Ready to begin?<br><em>Here is what I offer.</em></h2>
+<section class="s-offers" id="session">
+  <div class="offers-head">
+    <p class="s-label">Ways to work with me</p>
+    <h2>Ready to begin?<br><em>Choose your session.</em></h2>
+    <p class="offers-sub">Both are created personally for you and delivered within 1–2 days after I receive your answers. Not a live call, not a template — yours to keep.</p>
+  </div>
 
-  <div class="session-card">
-    <div class="sc-left">
-      <div class="sc-inner">
-        <div class="sc-badge">Distance Reiki · Quantum Healing</div>
-        <div class="sc-title">Personal Healing<br><em>Practice</em></div>
-        <svg class="crystal-svg" width="130" height="70" viewBox="0 0 130 70" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="65,4 98,35 65,66 32,35" fill="none" stroke="#d4aa6a" stroke-width=".9"/>
-          <polygon points="65,14 86,35 65,56 44,35" fill="none" stroke="#d4aa6a" stroke-width=".55"/>
-          <line x1="32" y1="35" x2="98" y2="35" stroke="#d4aa6a" stroke-width=".45"/>
-          <line x1="65" y1="4" x2="65" y2="66" stroke="#d4aa6a" stroke-width=".45"/>
-          <circle cx="65" cy="35" r="3.5" fill="#d4aa6a" opacity=".65"/>
-          <circle cx="32" cy="35" r="2" fill="#d4aa6a" opacity=".4"/>
-          <circle cx="98" cy="35" r="2" fill="#d4aa6a" opacity=".4"/>
-          <circle cx="65" cy="4" r="2" fill="#d4aa6a" opacity=".4"/>
-          <circle cx="65" cy="66" r="2" fill="#d4aa6a" opacity=".4"/>
-        </svg>
-        <div class="price-row"><span class="price-sym">$</span><span class="price-num">33</span></div>
-        <div class="price-word">energy exchange</div>
-        <svg class="wave-pattern" width="150" height="28" viewBox="0 0 150 28" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,14 Q18.75,4 37.5,14 Q56.25,24 75,14 Q93.75,4 112.5,14 Q131.25,24 150,14" fill="none" stroke="#d4aa6a" stroke-width="1.2"/>
-          <path d="M0,21 Q18.75,11 37.5,21 Q56.25,31 75,21 Q93.75,11 112.5,21 Q131.25,31 150,21" fill="none" stroke="#d4aa6a" stroke-width=".7"/>
-        </svg>
+  <div class="offers-grid">
+    <div class="offer offer-light">
+      <div class="offer-kicker">Start here</div>
+      <div class="offer-title">Personal Energy<br><em>Reading</em></div>
+      <p class="offer-for">For when you feel stuck and want to know what is really blocking your energy.</p>
+      <div class="offer-price"><span class="sym">$</span><span class="num">33</span></div>
+      <div class="offer-price-note">energy exchange</div>
+      <ul class="inc-list">
+        <li><div class="li-d"></div>A personal voice reading, 7–10 minutes</li>
+        <li><div class="li-d"></div>What is blocking your energy right now — and where it came from</li>
+        <li><div class="li-d"></div>One short practice chosen for your situation</li>
+        <li><div class="li-d"></div>Delivered within 1–2 days after your answers</li>
+      </ul>
+      <div class="offer-cta">
+        <a href="#booking" data-service="reading" class="btn-write-first book-link">Get My Reading — $33</a>
+        <div class="offer-secure"><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v4H5v13h14V10h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Secure payment via PayPal</div>
       </div>
     </div>
 
-    <div class="sc-right">
-      <div>
-        <div class="inc-label">What is included</div>
-        <ul class="inc-list">
-          <li><div class="li-d"></div>Personal 20–30 min quantum energy healing, recorded for you alone</li>
-          <li><div class="li-d"></div>Focused on your chosen theme — you tell me what to release</li>
-          <li><div class="li-d"></div>Delivered within 1–2 days as a video file</li>
-          <li><div class="li-d"></div>A personal note from me with what I felt in your energy</li>
-          <li><div class="li-d"></div>Yours to keep and return to as many times as you need</li>
-        </ul>
-      </div>
-      <div>
-        <a href="mailto:energy.practice1@gmail.com?subject=Personal Healing Practice Request&body=Hi Aria, I would like to request a Personal Healing Practice.%0A%0AMy name: %0AWhat I would like to release: " class="btn-write-first">Write to Me First</a>
-        <p class="pay-note">Payment is made via PayPal after we've confirmed your focus together — I'll send the details by email once your request is set.</p>
+    <div class="offer offer-dark">
+      <span class="offer-badge">Most chosen</span>
+      <div class="offer-kicker">Distance Reiki · Quantum Healing</div>
+      <div class="offer-title">Personal Healing<br><em>Practice</em></div>
+      <p class="offer-for">For when you are ready to release it — a full healing session created only for you.</p>
+      <div class="offer-price"><span class="sym">$</span><span class="num">111</span></div>
+      <div class="offer-price-note">energy exchange</div>
+      <ul class="inc-list">
+        <li><div class="li-d"></div>Personal 20–30 min quantum energy healing, recorded for you alone</li>
+        <li><div class="li-d"></div>Focused on your chosen theme — you tell me what to release</li>
+        <li><div class="li-d"></div>A personal note from me with what I felt in your energy</li>
+        <li><div class="li-d"></div>Delivered within 1–2 days after your answers, as a video file — yours to keep</li>
+      </ul>
+      <div class="offer-cta">
+        <a href="#booking" data-service="practice" class="btn btn-solid book-link">Book My Practice — $111</a>
+        <div class="offer-secure"><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v4H5v13h14V10h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 0 1 6 0v4H9z"/></svg>Secure payment via PayPal</div>
       </div>
     </div>
   </div>
+
+  <div class="circle-band">
+    <svg class="circle-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#b8924a" stroke-width="1.2"/>
+      <circle cx="32" cy="32" r="20" fill="none" stroke="#d4aa6a" stroke-width=".8" stroke-dasharray="2 4"/>
+      <circle cx="32" cy="3" r="3" fill="#b8924a"/><circle cx="57" cy="46.5" r="3" fill="#b8924a"/><circle cx="7" cy="46.5" r="3" fill="#b8924a"/>
+      <circle cx="32" cy="32" r="4" fill="#d4aa6a"/>
+    </svg>
+    <div>
+      <div class="circle-kicker">Group forming now · Limited places</div>
+      <div class="circle-title">Light Circle · $11 / month</div>
+      <div class="circle-desc">A monthly group ritual. Your name is placed in the circle, and the full ritual recording is yours to receive.</div>
+    </div>
+    <button type="button" class="btn btn-outline circle-btn" id="wl-toggle">Join the Waitlist</button>
+  </div>
+  <form class="wl-form" id="waitlist" action="https://formsubmit.co/energy.practice1@gmail.com" method="POST" hidden>
+    <input type="hidden" name="_subject" value="Light Circle — new waitlist request">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="wl-next" value="">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="Request" value="Light Circle waitlist">
+    <div class="f-row2">
+      <label class="f-field"><span>Your name</span><input type="text" name="Name" id="wl-name" required></label>
+      <label class="f-field"><span>Your email</span><input type="email" name="email" id="wl-email" required></label>
+    </div>
+    <button type="submit" class="btn btn-solid">Save My Place</button>
+    <p class="f-note">I'll email you when the circle opens. No spam, ever.</p>
+  </form>
+
+  <p class="offers-help">Not sure which one is right for you? <a href="mailto:energy.practice1@gmail.com?subject=Question before booking">Write to me first</a> · energy.practice1@gmail.com</p>
+
+  <form class="book-form" id="booking" action="https://formsubmit.co/energy.practice1@gmail.com" method="POST" enctype="multipart/form-data">
+    <div class="book-head">
+      <p class="s-label">Your booking</p>
+      <h3>Tell me about <em>you</em></h3>
+      <p>After you send your answers, you'll go straight to secure PayPal checkout. Your session is ready within 1–2 days after I receive your answers.</p>
+    </div>
+    <input type="hidden" name="_subject" id="bk-subject" value="New booking">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" id="bk-next" value="https://www.paypal.com/ncp/payment/BRXPJMNVDVSHL">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+
+    <fieldset class="f-group">
+      <legend>Choose your session</legend>
+      <div class="f-choices">
+        <label class="f-choice"><input type="radio" name="Service" id="svc-reading" value="Personal Energy Reading — $33" required><span><b>Personal Energy Reading</b><i>$33</i></span></label>
+        <label class="f-choice"><input type="radio" name="Service" id="svc-practice" value="Personal Healing Practice — $111" checked><span><b>Personal Healing Practice</b><i>$111</i></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="f-group" id="fmt-group" hidden>
+      <legend>How would you like your reading?</legend>
+      <div class="f-choices">
+        <label class="f-choice"><input type="radio" name="Reading format" value="Voice recording"><span><b>Voice recording</b><i>I speak it to you</i></span></label>
+        <label class="f-choice"><input type="radio" name="Reading format" value="Written reading"><span><b>Written reading</b><i>Sent by email</i></span></label>
+      </div>
+    </fieldset>
+
+    <div class="f-row2">
+      <label class="f-field"><span>Your name</span><input type="text" name="Name" id="bk-name" required></label>
+      <label class="f-field"><span>Your email</span><input type="email" name="email" id="bk-email" required></label>
+    </div>
+
+    <fieldset class="f-group">
+      <legend>Where should I look deeper?</legend>
+      <div class="f-tags">
+        <label><input type="checkbox" name="Look deeper" value="Love & relationships"><span>Love &amp; relationships</span></label>
+        <label><input type="checkbox" name="Look deeper" value="Money & abundance"><span>Money &amp; abundance</span></label>
+        <label><input type="checkbox" name="Look deeper" value="Family & generational patterns"><span>Family &amp; generational patterns</span></label>
+        <label><input type="checkbox" name="Look deeper" value="Energy protection"><span>Energy protection</span></label>
+        <label><input type="checkbox" name="Look deeper" value="Self-worth & confidence"><span>Self-worth &amp; confidence</span></label>
+        <label><input type="checkbox" name="Look deeper" value="Calm & sleep"><span>Calm &amp; sleep</span></label>
+        <label><input type="checkbox" name="Look deeper" value="Something else"><span>Something else</span></label>
+      </div>
+    </fieldset>
+
+    <label class="f-field"><span>What isn't working right now?</span><textarea name="What isn't working" id="bk-now" rows="4" required placeholder="A few sentences is enough — I will feel the rest."></textarea></label>
+    <label class="f-field"><span>What would you like to come to?</span><textarea name="What she wants to come to" id="bk-goal" rows="3" required placeholder="How you want to feel, what you want to change."></textarea></label>
+    <label class="f-field f-file"><span>A photo of you <em>(optional)</em></span><input type="file" name="attachment" accept="image/png, image/jpeg, image/webp"><small>A clear recent photo helps me tune into your energy. It is used only for your session.</small></label>
+
+    <button type="submit" class="btn btn-solid" id="bk-submit">Continue to Payment — $111</button>
+    <p class="f-note">Secure payment via PayPal. Your answers stay private and are used only to create your session.</p>
+  </form>
 </section>
 
 <div class="divider"><div class="d-line"></div><div class="d-gem"></div><div class="d-line"></div></div>
@@ -650,6 +837,14 @@ footer{background:#120d05;padding:56px 8vw 26px}
 
   <div class="faq-list">
     <details class="faq-item">
+      <summary>Energy Reading or Personal Healing Practice — which is right for me?<span class="faq-plus">+</span></summary>
+      <p>Choose the Energy Reading if you feel something is off but can't name it — I'll tell you what I see in your energy and what to release first. Choose the Personal Healing Practice if you already know what you want to let go of and are ready for a full healing session around it.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens after I pay?<span class="faq-plus">+</span></summary>
+      <p>Your answers come to me as soon as you send the form, and PayPal emails you a payment confirmation. I begin your session once both are in, and deliver it by email within 1–2 days after I receive your answers.</p>
+    </details>
+    <details class="faq-item">
       <summary>What if I don't feel anything during the session?<span class="faq-plus">+</span></summary>
       <p>Energy work feels different for everyone — some feel warmth, tingling, or emotional release; others simply feel calmer afterward, or notice shifts over the following days. Not feeling something in the moment does not mean nothing happened. Trust what unfolds, even quietly.</p>
     </details>
@@ -659,7 +854,7 @@ footer{background:#120d05;padding:56px 8vw 26px}
     </details>
     <details class="faq-item">
       <summary>How exactly will I receive my session?<span class="faq-plus">+</span></summary>
-      <p>After you write to me and we confirm your focus together, I record your Personal Healing Practice and send it to you as a video file by email within 1–2 days. It's yours to keep and return to whenever you need.</p>
+      <p>After you fill in the short form and complete payment, I record your Personal Healing Practice and send it to you as a video file by email within 1–2 days after I receive your answers. It's yours to keep and return to whenever you need.</p>
     </details>
     <details class="faq-item">
       <summary>Can I choose more than one focus area?<span class="faq-plus">+</span></summary>
@@ -676,50 +871,58 @@ footer{background:#120d05;padding:56px 8vw 26px}
 <section class="s-testimonials">
   <div class="testi-head">
     <p class="s-label">What women are saying</p>
-    <h2>Real words,<br><em>real sessions</em></h2>
+    <h2>In their<br><em>own words</em></h2>
   </div>
   <div class="testi-track-wrap">
     <div class="testi-track">
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">M</div><div><div class="testi-name">M.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">I honestly wasn't sure what to expect but I felt so much lighter after watching this. Saving it to come back to.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">M</div><div><div class="testi-name">Marissa W.</div><div class="testi-via-yt">Personal Healing Practice</div></div><span class="testi-client">Client</span></div>
+        <div class="testi-text">You have no idea how much this reiki has helped me. Thank you so much, you truly are amazing at what you do and I appreciate you very much! Sending a lot of love and light 💡💗</div>
       </div>
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">K</div><div><div class="testi-name">K.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">The note you sent after was so specific to what I'm going through, it kind of stopped me in my tracks.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">B</div><div><div class="testi-name">B.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">You have been the first Reiki healer that I could actually feel the difference almost immediately. You are very powerful. I am grateful for you and I needed your help. Thank you.</div>
       </div>
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">R</div><div><div class="testi-name">R.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">Slept better that night than I have in weeks. Going to book another one for the money block thing we talked about.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">A</div><div><div class="testi-name">Amy L.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">Your long sessions at night are greatly appreciated. They have been extremely helpful. Sending love and gratitude ❤️</div>
       </div>
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">J</div><div><div class="testi-name">J.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">Came for the anxiety, ended up crying through half of it in a good way. Thank you for this.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">J</div><div><div class="testi-name">Jennifer R.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">Day 4, feeling lighter than I did before… can't wait to see what happens after day 7 😅❤ Sending you big love, Aria.</div>
       </div>
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">A</div><div><div class="testi-name">A.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">Got it within a day like promised. Already know I'm going to rewatch this one a few times.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">A</div><div><div class="testi-name">Ankita M.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">Today was a difficult day. The most peace I felt was during this video which I was grateful for. I give myself more grace than I ever have before. 💖🙏</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-dm-top"><div class="testi-avatar">U</div><div><div class="testi-name">U.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">Just woke up! Feel Great! Thank you very much ARIA! Really appreciated :)</div>
       </div>
       <!-- duplicate set for seamless loop -->
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">M</div><div><div class="testi-name">M.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">I honestly wasn't sure what to expect but I felt so much lighter after watching this. Saving it to come back to.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">M</div><div><div class="testi-name">Marissa W.</div><div class="testi-via-yt">Personal Healing Practice</div></div><span class="testi-client">Client</span></div>
+        <div class="testi-text">You have no idea how much this reiki has helped me. Thank you so much, you truly are amazing at what you do and I appreciate you very much! Sending a lot of love and light 💡💗</div>
       </div>
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">K</div><div><div class="testi-name">K.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">The note you sent after was so specific to what I'm going through, it kind of stopped me in my tracks.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">B</div><div><div class="testi-name">B.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">You have been the first Reiki healer that I could actually feel the difference almost immediately. You are very powerful. I am grateful for you and I needed your help. Thank you.</div>
       </div>
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">R</div><div><div class="testi-name">R.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">Slept better that night than I have in weeks. Going to book another one for the money block thing we talked about.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">A</div><div><div class="testi-name">Amy L.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">Your long sessions at night are greatly appreciated. They have been extremely helpful. Sending love and gratitude ❤️</div>
       </div>
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">J</div><div><div class="testi-name">J.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">Came for the anxiety, ended up crying through half of it in a good way. Thank you for this.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">J</div><div><div class="testi-name">Jennifer R.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">Day 4, feeling lighter than I did before… can't wait to see what happens after day 7 😅❤ Sending you big love, Aria.</div>
       </div>
       <div class="testi-card">
-        <div class="testi-dm-top"><div class="testi-avatar">A</div><div><div class="testi-name">A.</div></div><span class="testi-check">✓✓</span></div>
-        <div class="testi-text">Got it within a day like promised. Already know I'm going to rewatch this one a few times.</div>
+        <div class="testi-dm-top"><div class="testi-avatar">A</div><div><div class="testi-name">Ankita M.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">Today was a difficult day. The most peace I felt was during this video which I was grateful for. I give myself more grace than I ever have before. 💖🙏</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-dm-top"><div class="testi-avatar">U</div><div><div class="testi-name">U.</div><div class="testi-via-yt">via YouTube comments</div></div></div>
+        <div class="testi-text">Just woke up! Feel Great! Thank you very much ARIA! Really appreciated :)</div>
       </div>
     </div>
   </div>
@@ -760,7 +963,7 @@ footer{background:#120d05;padding:56px 8vw 26px}
     <div class="footer-links">
       <div class="footer-col">
         <div class="footer-col-title">Explore</div>
-        <a href="#session">Request a Session</a>
+        <a href="#session">Sessions &amp; Prices</a>
         <a href="#">How It Works</a>
         <a href="https://www.youtube.com/@ariaenergy_practice" target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
@@ -777,5 +980,19 @@ footer{background:#120d05;padding:56px 8vw 26px}
   </div>
   <p class="footer-bottom">© 2026 ARIA Energy Practice · Distance Reiki &amp; Quantum Healing For Women</p>
 </footer>
+<script>
+{
+const P={reading:"https://www.paypal.com/ncp/payment/8DW6XM6QHZEAU",practice:"https://www.paypal.com/ncp/payment/BRXPJMNVDVSHL"};
+const rd=document.getElementById('svc-reading'),pr=document.getElementById('svc-practice');
+const fmt=document.getElementById('fmt-group'),nx=document.getElementById('bk-next'),sub=document.getElementById('bk-submit'),subj=document.getElementById('bk-subject');
+function sync(){const r=rd.checked;fmt.hidden=!r;fmt.querySelectorAll('input').forEach(i=>i.required=r);nx.value=r?P.reading:P.practice;sub.textContent=r?'Continue to Payment — $33':'Continue to Payment — $111';subj.value=(r?'New booking: Energy Reading $33':'New booking: Personal Healing Practice $111');}
+[rd,pr].forEach(i=>i.addEventListener('change',sync));sync();
+document.querySelectorAll('.book-link').forEach(a=>a.addEventListener('click',()=>{(a.dataset.service==='reading'?rd:pr).checked=true;sync();}));
+const n=document.getElementById('bk-name');document.getElementById('booking').addEventListener('submit',()=>{subj.value+=' — '+n.value;});
+const wl=document.getElementById('waitlist');document.getElementById('wl-next').value=location.href.split('#')[0]+'#thanks';
+document.getElementById('wl-toggle').addEventListener('click',()=>{wl.hidden=false;document.getElementById('wl-name').focus();});
+if(location.hash==='#thanks'){const d=document.createElement('div');d.className='thanks-bar';d.textContent='Thank you — your place on the Light Circle waitlist is saved. I will email you when it opens.';document.body.prepend(d);}
+}
+</script>
 </body>
 </html>

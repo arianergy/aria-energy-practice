@@ -342,6 +342,16 @@ footer{background:#120d05;padding:56px 8vw 26px}
 .f-file small{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
 .f-note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
 .thanks-bar{background:var(--gold);color:#fff;text-align:center;font:600 14px Inter,sans-serif;padding:12px 20px}
+.code-ovl{position:fixed;inset:0;z-index:100;background:rgba(26,18,8,.62);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}
+.code-ovl[hidden]{display:none}
+.code-box{background:#fff;border-radius:26px;max-width:460px;width:100%;padding:36px 30px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.3);position:relative;overflow:hidden}
+.code-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--g3),var(--gold))}
+.code-box h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.9rem;margin:4px 0 14px}
+.code-val{font:800 clamp(1.35rem,6.5vw,2rem) 'Inter',sans-serif;letter-spacing:.06em;white-space:nowrap;color:var(--gold);background:var(--cream);border:2px dashed rgba(184,146,74,.45);border-radius:16px;padding:14px}
+.code-copy{margin:10px 0 16px;background:none;border:0;color:var(--gold);font:700 14px 'Inter',sans-serif;cursor:pointer;padding:8px 12px;min-height:44px}
+.code-box p{font-size:14.5px;color:var(--mid);font-weight:500;line-height:1.6;margin-bottom:20px}
+.code-box .btn-solid{border:none;font-size:15px}
+.code-back{margin-top:10px;background:none;border:0;color:var(--muted);font:600 13px 'Inter',sans-serif;cursor:pointer;min-height:44px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .wl-form{max-width:980px;margin:14px auto 0;background:#fff;border-radius:22px;padding:26px 30px;box-shadow:0 8px 24px rgba(90,60,20,.06)}
 .wl-form .btn-solid{max-width:320px;margin:0 auto}
@@ -817,6 +827,8 @@ footer{background:#120d05;padding:56px 8vw 26px}
       </div>
     </fieldset>
 
+    <label class="f-field"><span>Name or email on your PayPal <em>(only if different)</em></span><input type="text" name="PayPal name or email" id="bk-pp" placeholder="So I can match your payment"></label>
+    <input type="hidden" name="Booking code" id="bk-code" value="">
     <label class="f-field"><span>What isn't working right now?</span><textarea name="What isn't working" id="bk-now" rows="4" required placeholder="A few sentences is enough — I will feel the rest."></textarea></label>
     <label class="f-field"><span>What would you like to come to?</span><textarea name="What she wants to come to" id="bk-goal" rows="3" required placeholder="How you want to feel, what you want to change."></textarea></label>
     <label class="f-field f-file"><span>A photo of you <em>(optional)</em></span><input type="file" name="attachment" accept="image/png, image/jpeg, image/webp"><small>A clear recent photo helps me tune into your energy. It is used only for your session.</small></label>
@@ -842,7 +854,7 @@ footer{background:#120d05;padding:56px 8vw 26px}
     </details>
     <details class="faq-item">
       <summary>What happens after I pay?<span class="faq-plus">+</span></summary>
-      <p>Your answers come to me as soon as you send the form, and PayPal emails you a payment confirmation. I begin your session once both are in, and deliver it by email within 1–2 days after I receive your answers.</p>
+      <p>Your answers come to me as soon as you send the form, with your personal booking code, and PayPal emails you a payment confirmation. I begin your session once both are in, and deliver it by email within 1–2 days after I receive your answers.</p>
     </details>
     <details class="faq-item">
       <summary>What if I don't feel anything during the session?<span class="faq-plus">+</span></summary>
@@ -980,6 +992,18 @@ footer{background:#120d05;padding:56px 8vw 26px}
   </div>
   <p class="footer-bottom">© 2026 ARIA Energy Practice · Distance Reiki &amp; Quantum Healing For Women</p>
 </footer>
+
+<div class="code-ovl" id="code-ovl" hidden>
+  <div class="code-box" role="dialog" aria-modal="true" aria-labelledby="code-title">
+    <p class="s-label" style="justify-content:center">Almost done</p>
+    <h3 id="code-title">Your booking code</h3>
+    <div class="code-val" id="code-val">ARIA-0000</div>
+    <button type="button" class="code-copy" id="code-copy">Copy code</button>
+    <p>Press continue to send me your answers and go to PayPal. If PayPal offers a note field, paste this code there — it helps me match your payment to your answers. If there's no note field, that's fine: I'll match it by your name and email.</p>
+    <button type="button" class="btn btn-solid" id="code-go">Continue to PayPal</button>
+    <button type="button" class="code-back" id="code-back">Go back and edit</button>
+  </div>
+</div>
 <script>
 {
 const P={reading:"https://www.paypal.com/ncp/payment/8DW6XM6QHZEAU",practice:"https://www.paypal.com/ncp/payment/BRXPJMNVDVSHL"};
@@ -988,7 +1012,13 @@ const fmt=document.getElementById('fmt-group'),nx=document.getElementById('bk-ne
 function sync(){const r=rd.checked;fmt.hidden=!r;fmt.querySelectorAll('input').forEach(i=>i.required=r);nx.value=r?P.reading:P.practice;sub.textContent=r?'Continue to Payment — $33':'Continue to Payment — $111';subj.value=(r?'New booking: Energy Reading $33':'New booking: Personal Healing Practice $111');}
 [rd,pr].forEach(i=>i.addEventListener('change',sync));sync();
 document.querySelectorAll('.book-link').forEach(a=>a.addEventListener('click',()=>{(a.dataset.service==='reading'?rd:pr).checked=true;sync();}));
-const n=document.getElementById('bk-name');document.getElementById('booking').addEventListener('submit',()=>{subj.value+=' — '+n.value;});
+const n=document.getElementById('bk-name'),form=document.getElementById('booking'),ovl=document.getElementById('code-ovl'),cv=document.getElementById('code-val'),cf=document.getElementById('bk-code');
+let code='';
+form.addEventListener('submit',e=>{e.preventDefault();if(!code){const d=new Date();code='ARIA-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(100+Math.random()*900);}cf.value=code;cv.textContent=code;ovl.hidden=false;document.getElementById('code-go').focus();});
+document.getElementById('code-go').addEventListener('click',()=>{const base=rd.checked?'New booking: Energy Reading $33':'New booking: Personal Healing Practice $111';subj.value=code+' · '+base+' — '+n.value;try{localStorage.setItem('aria_code',code)}catch(e){}HTMLFormElement.prototype.submit.call(form);});
+document.getElementById('code-back').addEventListener('click',()=>{ovl.hidden=true;});
+document.getElementById('code-copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(code);e.target.textContent='Copied ✓';}catch(err){e.target.textContent='Select and copy the code above';}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ovl.hidden)ovl.hidden=true;});
 const wl=document.getElementById('waitlist');document.getElementById('wl-next').value=location.href.split('#')[0]+'#thanks';
 document.getElementById('wl-toggle').addEventListener('click',()=>{wl.hidden=false;document.getElementById('wl-name').focus();});
 if(location.hash==='#thanks'){const d=document.createElement('div');d.className='thanks-bar';d.textContent='Thank you — your place on the Light Circle waitlist is saved. I will email you when it opens.';document.body.prepend(d);}

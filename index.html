@@ -322,6 +322,12 @@ footer{background:#120d05;padding:56px 8vw 26px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
 #bk-submit[disabled]{opacity:.85;cursor:wait}
+.pay-box{margin-top:6px}
+.pay-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 4px;margin-bottom:12px;border-top:1px solid rgba(184,146,74,.2);border-bottom:1px solid rgba(184,146,74,.2);font-size:15px;font-weight:600;color:var(--mid)}
+.pay-total b{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:500;color:var(--dark)}
+#pp-buttons{min-height:150px;position:relative;z-index:1}
+.pay-err{font-size:14px;color:#a3402a;text-align:center;margin-top:10px;font-weight:600}
+.done-box .code-val{font-size:1.4rem}
 .f-group{border:0;margin:0 0 22px;padding:0}
 .f-group legend,.f-field>span{display:block;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:10px}
 .f-field>span em{font-weight:500;color:var(--muted);font-style:normal}
@@ -791,7 +797,7 @@ footer{background:#120d05;padding:56px 8vw 26px}
       <p class="s-label">Your booking</p>
       <h3>Tell me about <em>you</em></h3>
       <p>Share a little about yourself so I can tune into your energy before I begin. There are no right or wrong answers — a few honest sentences are enough, and everything you write stays between us.</p>
-      <p class="book-after">After you send your answers, you'll go straight to secure PayPal checkout. Your session is ready within 1–2 days after I receive your answers.</p>
+      <p class="book-after">Then pay securely below by PayPal or card. Your session is ready within 1–2 days after I receive your answers.</p>
     </div>
     <input type="hidden" name="_subject" id="bk-subject" value="New booking">
     <input type="hidden" name="_template" value="table">
@@ -839,8 +845,18 @@ footer{background:#120d05;padding:56px 8vw 26px}
     <label class="f-field"><span>What would you like to come to?</span><textarea name="What she wants to come to" id="bk-goal" rows="3" required placeholder="How you want to feel, what you want to change."></textarea></label>
     <label class="f-field f-file"><span>A photo of you <em>(optional)</em></span><input type="file" name="attachment" id="bk-photo" accept="image/*"><small>A clear recent photo helps me tune into your energy. It is used only for your session.</small></label>
 
+    <input type="hidden" name="Payment status" id="pp-status" value="">
+    <input type="hidden" name="PayPal order ID" id="pp-order" value="">
+    <input type="hidden" name="Amount paid" id="pp-amount" value="">
+    <input type="hidden" name="PayPal payer" id="pp-payer" value="">
+    <input type="hidden" name="_autoresponse" id="pp-auto" value="" disabled>
+    <div class="pay-box" id="pay-box" hidden>
+      <div class="pay-total"><span id="pay-label">Personal Healing Practice</span><b id="pay-sum">$111</b></div>
+      <div id="pp-buttons"></div>
+      <p class="pay-err" id="pay-err" hidden></p>
+    </div>
     <button type="submit" class="btn btn-solid" id="bk-submit">Continue to Payment — $111</button>
-    <p class="f-note">Secure payment via PayPal. Your answers stay private and are used only to create your session.</p>
+    <p class="f-note">Secure payment via PayPal or card. Your answers are sent to me the moment your payment goes through, and stay private.</p>
   </form>
 </section>
 
@@ -860,7 +876,7 @@ footer{background:#120d05;padding:56px 8vw 26px}
     </details>
     <details class="faq-item">
       <summary>What happens after I pay?<span class="faq-plus">+</span></summary>
-      <p>Your answers come to me as soon as you send the form, and PayPal emails you a payment confirmation. I begin your session once both are in, and deliver it by email within 1–2 days after I receive your answers.</p>
+      <p>You pay right here on the page, by PayPal or card. The moment your payment goes through, your answers come to me and you receive a confirmation email. Your session arrives by email within 1–2 days.</p>
     </details>
     <details class="faq-item">
       <summary>What if I don't feel anything during the session?<span class="faq-plus">+</span></summary>
@@ -999,12 +1015,21 @@ footer{background:#120d05;padding:56px 8vw 26px}
   <p class="footer-bottom">© 2026 ARIA Energy Practice · Distance Reiki &amp; Quantum Healing For Women</p>
 </footer>
 
+<div class="code-ovl" id="done-ovl" hidden>
+  <div class="code-box done-box" role="dialog" aria-modal="true" aria-labelledby="done-title">
+    <p class="s-label" style="justify-content:center">Payment received</p>
+    <h3 id="done-title">Thank you <span id="done-name"></span></h3>
+    <div class="code-val" id="done-code"></div>
+    <p style="margin-top:16px"><span class="spin" style="border-color:rgba(184,146,74,.35);border-top-color:var(--gold)"></span>Sending your answers to me…</p>
+  </div>
+</div>
 <script>
 {
+let ppReady=false;
 const P={reading:"https://www.paypal.com/ncp/payment/8DW6XM6QHZEAU",practice:"https://www.paypal.com/ncp/payment/BRXPJMNVDVSHL"};
 const rd=document.getElementById('svc-reading'),pr=document.getElementById('svc-practice');
 const fmt=document.getElementById('fmt-group'),nx=document.getElementById('bk-next'),sub=document.getElementById('bk-submit'),subj=document.getElementById('bk-subject');
-function sync(){const r=rd.checked;fmt.hidden=!r;fmt.querySelectorAll('input').forEach(i=>i.required=r);nx.value=r?P.reading:P.practice;sub.textContent=r?'Continue to Payment — $33':'Continue to Payment — $111';subj.value=(r?'New booking: Energy Reading $33':'New booking: Personal Healing Practice $111');}
+function sync(){const r=rd.checked;fmt.hidden=!r;fmt.querySelectorAll('input').forEach(i=>i.required=r);nx.value=ppReady?'':(r?P.reading:P.practice);sub.textContent=r?'Continue to Payment — $33':'Continue to Payment — $111';subj.value=(r?'New booking: Energy Reading $33':'New booking: Personal Healing Practice $111');}
 [rd,pr].forEach(i=>i.addEventListener('change',sync));sync();
 document.querySelectorAll('.book-link').forEach(a=>a.addEventListener('click',()=>{(a.dataset.service==='reading'?rd:pr).checked=true;sync();}));
 const n=document.getElementById('bk-name'),form=document.getElementById('booking'),cf=document.getElementById('bk-code');
@@ -1014,14 +1039,47 @@ const photo=document.getElementById('bk-photo');let shrinking=null;
 photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f||!/^image\//.test(f.type)||f.size<450000||!window.DataTransfer)return;
  shrinking=new Promise(res=>{const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{try{const k=Math.min(1,1200/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(b&&b.size<f.size){const dt=new DataTransfer();dt.items.add(new File([b],(f.name.replace(/\.[^.]+$/,'')||'photo')+'.jpg',{type:'image/jpeg'}));photo.files=dt.files;}URL.revokeObjectURL(url);res();},'image/jpeg',0.82);}catch(e){res();}};img.onerror=()=>{URL.revokeObjectURL(url);res();};img.src=url;});});
 let sending=false;
-form.addEventListener('submit',async e=>{e.preventDefault();if(sending)return;sending=true;sub.disabled=true;sub.innerHTML='<span class="spin"></span>Sending your answers…';
+form.addEventListener('submit',async e=>{e.preventDefault();if(ppReady||sending)return;sending=true;sub.disabled=true;sub.innerHTML='<span class="spin"></span>Sending your answers…';
  if(shrinking){try{await shrinking}catch(err){}}
  HTMLFormElement.prototype.submit.call(form);});
-addEventListener('pageshow',e=>{if(e.persisted){sending=false;sub.disabled=false;sync();}});
+const PRICE={reading:['33.00','Personal Energy Reading'],practice:['111.00','Personal Healing Practice']};
+const box=document.getElementById('pay-box'),perr=document.getElementById('pay-err');
+const svc=()=>rd.checked?'reading':'practice';
+function syncPay(){const p=PRICE[svc()];document.getElementById('pay-label').textContent=p[1];document.getElementById('pay-sum').textContent='$'+parseInt(p[0]);}
+[rd,pr].forEach(i=>i.addEventListener('change',syncPay));document.querySelectorAll('.book-link').forEach(a=>a.addEventListener('click',()=>setTimeout(syncPay)));
+function newCode(){const d=new Date();return 'ARIA-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.floor(100+Math.random()*900);}
+const sdk=document.createElement('script');
+sdk.src='https://www.paypal.com/sdk/js?client-id=BAAR66rRtPWPn1yeC5yVQEOsZxcp-99UHWTLIBn3f30Zf4f3lDR5W_Piyoav592vgUyKKfNpClAc9N_LDI&currency=USD&intent=capture&components=buttons&enable-funding=card';
+sdk.onload=()=>{try{
+ const btns=paypal.Buttons({style:{layout:'vertical',color:'gold',shape:'pill',label:'pay',height:48},
+  onClick:(data,actions)=>{perr.hidden=true;if(!form.reportValidity())return actions.reject();return actions.resolve();},
+  createOrder:(data,actions)=>{code=newCode();cf.value=code;const p=PRICE[svc()];return actions.order.create({intent:'CAPTURE',purchase_units:[{description:p[1]+' — ARIA Energy Practice',custom_id:code,amount:{currency_code:'USD',value:p[0]}}],application_context:{shipping_preference:'NO_SHIPPING',brand_name:'ARIA Energy Practice'}});},
+  onApprove:(data,actions)=>actions.order.capture().then(async det=>{
+   const pu=det.purchase_units&&det.purchase_units[0],cap=pu&&pu.payments&&pu.payments.captures&&pu.payments.captures[0],p=PRICE[svc()];
+   const amt=cap?cap.amount.value+' '+cap.amount.currency_code:p[0]+' USD',payer=det.payer||{};
+   document.getElementById('pp-status').value=(cap&&cap.status)||det.status||'COMPLETED';
+   document.getElementById('pp-order').value=det.id||'';document.getElementById('pp-amount').value=amt;
+   document.getElementById('pp-payer').value=[(payer.name&&[payer.name.given_name,payer.name.surname].join(' '))||'',payer.email_address||''].filter(Boolean).join(' · ');
+   subj.value='✅ PAID '+amt+' · '+code+' · '+p[1]+' — '+n.value;
+   nx.value=location.href.split('#')[0].split('?')[0]+'#thank-you';
+   const au=document.getElementById('pp-auto');au.disabled=false;
+   au.value='Hi '+n.value.split(' ')[0]+',\n\nThis is Aria. Your payment is received and your answers are with me (booking '+code+').\n\nI am already preparing your '+p[1]+'. It will arrive in this inbox within 1–2 days.\n\nUntil then, be gentle with yourself.\n\nWith love and light,\nAria\nARIA Energy Practice';
+   document.getElementById('done-name').textContent=n.value.split(' ')[0];document.getElementById('done-code').textContent=code;document.getElementById('done-ovl').hidden=false;
+   if(shrinking){try{await shrinking}catch(err){}}
+   sending=true;HTMLFormElement.prototype.submit.call(form);}),
+  onCancel:()=>{perr.textContent='Payment was not completed. You can try again whenever you are ready.';perr.hidden=false;},
+  onError:()=>{perr.textContent='Something went wrong with the payment. Please try again, or write to me at energy.practice1@gmail.com.';perr.hidden=false;}
+ });
+ if(!btns.isEligible())return;
+ btns.render('#pp-buttons').then(()=>{ppReady=true;box.hidden=false;sub.hidden=true;nx.value='';syncPay();}).catch(()=>{});
+}catch(err){console.error('PPERR',err)}};
+document.head.appendChild(sdk);
+addEventListener('pageshow',e=>{if(e.persisted){sending=false;sub.disabled=false;sync();if(ppReady)nx.value='';}});
 
 
 const wl=document.getElementById('waitlist');document.getElementById('wl-next').value=location.href.split('#')[0]+'#thanks';
 document.getElementById('wl-toggle').addEventListener('click',()=>{wl.hidden=false;document.getElementById('wl-name').focus();});
+if(location.hash==='#thank-you'){const d=document.createElement('div');d.className='thanks-bar';d.textContent='Thank you — your payment and answers are received. I am already preparing your session; it will arrive by email within 1–2 days. A confirmation is on its way to your inbox.';document.body.prepend(d);}
 if(location.hash==='#thanks'){const d=document.createElement('div');d.className='thanks-bar';d.textContent='Thank you — your place on the Light Circle waitlist is saved. I will email you when it opens.';document.body.prepend(d);}
 }
 </script>
